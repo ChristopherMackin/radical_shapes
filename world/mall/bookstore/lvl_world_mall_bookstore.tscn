@@ -2,22 +2,103 @@
 
 [ext_resource type="PackedScene" uid="uid://bjv4hqyvjwdsh" path="res://world/base/lvl_world_base.tscn" id="1_0kk4b"]
 [ext_resource type="Resource" uid="uid://bgy8cp4sahtje" path="res://world/mall/bookstore/bb_world_mall_bookstore.tres" id="2_5p6h4"]
-[ext_resource type="Script" uid="uid://dcyrmp3ja8f55" path="res://system/script/save/save_data.gd" id="2_iv0yd"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_qb245"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_ag7fb"]
+[ext_resource type="Environment" uid="uid://d2ej1c3jw7pkw" path="res://world/base/indoor_environment_default.tres" id="3_kmfm1"]
+[ext_resource type="PackedScene" uid="uid://c7cd2y1dyj4qd" path="res://_asset/world/mall/bookstore/mod_env_world_mall_bookstore.glb" id="4_8q88v"]
+[ext_resource type="Resource" uid="uid://bwqcfomls0j57" path="res://world/base/base_camera_settings.tres" id="4_k1idd"]
+[ext_resource type="Script" uid="uid://cvvof6xkg7iys" path="res://scene_management/_script/scene_change/scene_change_trigger.gd" id="6_prw1g"]
+[ext_resource type="Script" uid="uid://c12mfuwapm0ko" path="res://scene_management/_script/scene_change/scene_change_data.gd" id="7_lrqa8"]
+[ext_resource type="Material" uid="uid://dvgcswmnervl5" path="res://_asset/_general/material/m_stucco.tres" id="8_ag7fb"]
+[ext_resource type="PackedScene" uid="uid://ff2xbl1qm1j1" path="res://scene_management/screen_transition/st_quick_fade_to_black.tscn" id="8_wjtuv"]
+[ext_resource type="Resource" uid="uid://bu7tksp5p5nqv" path="res://system/event_manager.tres" id="9_0868b"]
+[ext_resource type="PackedScene" uid="uid://dgjj6ix2mlftp" path="res://character/opal/act_opal.tscn" id="9_k1idd"]
 
-[sub_resource type="Resource" id="Resource_tf2jm"]
-script = ExtResource("2_iv0yd")
-should_save_data = false
-should_load_data = false
-path = "world/mall/bb_world_bookstore.res"
-resource = ExtResource("2_5p6h4")
-metadata/_custom_type_script = "uid://dcyrmp3ja8f55"
+[sub_resource type="Resource" id="Resource_apvc3"]
+script = ExtResource("3_ag7fb")
+duration = 0.0
+
+[sub_resource type="Resource" id="Resource_4plkl"]
+script = ExtResource("7_lrqa8")
+scene_name = "lvl_world_mall_atrium"
+transition = ExtResource("8_wjtuv")
+next_scene_spawn_index = 1
+metadata/_custom_type_script = "uid://c12mfuwapm0ko"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4plkl"]
+size = Vector3(4.4941406, 3.2940674, 1)
 
 [node name="WorldLevel" unique_id=1679303894 instance=ExtResource("1_0kk4b")]
 
-[node name="SaveManager" parent="===MANAGER========" parent_id_path=PackedInt32Array(1947846897) index="0" unique_id=1041070775]
-save_data_list = Array[ExtResource("2_iv0yd")]([SubResource("Resource_tf2jm")])
+[node name="DebugEventManager" parent="===DEBUG========" parent_id_path=PackedInt32Array(1940565046) index="0" unique_id=1296634209]
+btn_continue = Callable()
+btn_skip = Callable()
+btn_cancel = Callable()
+btn_event_factory = Callable()
 
-[node name="SceneLoadManager" parent="===MANAGER========" parent_id_path=PackedInt32Array(1947846897) index="1" unique_id=991142355]
+[node name="MainCamera" parent="===CAMERA========" parent_id_path=PackedInt32Array(1477970177) index="0" unique_id=1922745435]
+physics_interpolation_mode = 1
+transform = Transform3D(1, -8.404355e-18, 3.7819594e-17, -4.135903e-25, 0.97618705, 0.21693048, -3.874216e-17, -0.21693048, 0.97618705, 2.0819986e-12, 3.5, 9)
+fov = 40.0
+far = 100.0
+
+[node name="JoyThirdPerson" type="Node3D" parent="===CAMERA========" parent_id_path=PackedInt32Array(1477970177) index="1" unique_id=659100469 node_paths=PackedStringArray("follow_target", "look_at_target")]
+transform = Transform3D(1, -8.404355e-18, 3.7819594e-17, -4.135903e-25, 0.97618705, 0.21693048, -3.874216e-17, -0.21693048, 0.97618705, 2.0819986e-12, 3.5, 9)
+script = ExtResource("2_qb245")
+priority = 1
+follow_mode = 6
+follow_target = NodePath("../../===ACTOR========/CBJoy")
+look_at_mode = 2
+look_at_target = NodePath("../../===ACTOR========/CBJoy")
+tween_resource = SubResource("Resource_apvc3")
+tween_on_load = false
+camera_3d_resource = ExtResource("4_k1idd")
+follow_offset = Vector3(0, 3.5, 8)
+look_at_offset = Vector3(0, 1.5, 0)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="SceneLoadManager" parent="===MANAGER========" parent_id_path=PackedInt32Array(1947846897) index="0" unique_id=991142355 node_paths=PackedStringArray("character_controllers", "spawn_locations")]
 blackboard = ExtResource("2_5p6h4")
+character_controllers = [NodePath("../../===ACTOR========/CBJoy")]
+spawn_locations = [NodePath("../../===SCENE_CHANGE========/SpawnLocations/Spawn01")]
 
+[node name="Spawn01" type="Marker3D" parent="===SCENE_CHANGE========/SpawnLocations" parent_id_path=PackedInt32Array(369867195) index="0" unique_id=519580447]
+transform = Transform3D(-0.9071395, 0, -0.42083007, 0, 1, 0, 0.42083007, 0, -0.9071395, 17.104462, 0, 20.815405)
+
+[node name="ToLvlWorldMallAtrium" type="Area3D" parent="===SCENE_CHANGE========/SceneChangeNodes" parent_id_path=PackedInt32Array(1210513985) index="0" unique_id=1194204100]
+script = ExtResource("6_prw1g")
+scene_change_data = SubResource("Resource_4plkl")
+event_manager = ExtResource("9_0868b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="===SCENE_CHANGE========/SceneChangeNodes/ToLvlWorldMallAtrium" index="0" unique_id=1866315008]
+transform = Transform3D(0.9021511, 0, 0.43142018, 0, 1, 0, -0.43142018, 0, 0.9021511, 18.917906, 1.1470337, 22.258905)
+shape = SubResource("BoxShape3D_4plkl")
+
+[node name="WorldEnvironment" parent="===WORLD========" parent_id_path=PackedInt32Array(1848467908) index="0" unique_id=1940585086]
+environment = ExtResource("3_kmfm1")
+
+[node name="mod_env_world_mall_bookstore" parent="===ENVIRONMENT========/Model" parent_id_path=PackedInt32Array(1153107026) index="0" unique_id=555682233 instance=ExtResource("4_8q88v")]
+
+[node name="Walls" parent="===ENVIRONMENT========/Model/mod_env_world_mall_bookstore" index="1" unique_id=37990520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060871124, 0.030015945, -0.055117607)
+instance_shader_parameters/ColorParameter = Color(0.3254902, 0.48235294, 0.3372549, 1)
+surface_material_override/0 = ExtResource("8_ag7fb")
+
+[node name="OpalActor" parent="===ACTOR========" parent_id_path=PackedInt32Array(1646683861) index="0" unique_id=1017530611 instance=ExtResource("9_k1idd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.463255, 2.1900054e-15, 18.742174)
+
+[node name="MainCamera" parent="===UI========/UiGameView/SubViewport" parent_id_path=PackedInt32Array(208854357) index="0" unique_id=807046495]
+physics_interpolation_mode = 1
+transform = Transform3D(1, -8.404355e-18, 3.7819594e-17, -4.135903e-25, 0.97618705, 0.21693048, -3.874216e-17, -0.21693048, 0.97618705, 2.0819986e-12, 3.5, 9)
+fov = 40.0
+far = 100.0
+
+[node name="PortraitCamera" parent="===UI========/DialogueArea/Portrait/SubViewport" parent_id_path=PackedInt32Array(264276467) index="0" unique_id=1879654437]
+physics_interpolation_mode = 0
+transform = Transform3D(0.995206, -3.48787e-16, -0.09780103, 3.1300316e-16, 1, -3.8122663e-16, 0.09780103, 3.48787e-16, 0.995206, 12.311864, 1.5614753, 20.472525)
+
+[editable path="===ENVIRONMENT========/Model/mod_env_world_mall_bookstore"]
 [editable path="===UI========/DialogueArea"]
