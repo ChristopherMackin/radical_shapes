@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_qb245"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_ag7fb"]
 [ext_resource type="Environment" uid="uid://d2ej1c3jw7pkw" path="res://world/base/indoor_environment_default.tres" id="3_kmfm1"]
-[ext_resource type="PackedScene" uid="uid://c7cd2y1dyj4qd" path="res://_asset/world/mall/bookstore/mod_env_world_mall_bookstore.glb" id="4_8q88v"]
+[ext_resource type="PackedScene" uid="uid://cev2lrctbgye7" path="res://_asset/world/mall/mod_env_world_mall_bookstore.glb" id="4_8q88v"]
 [ext_resource type="Resource" uid="uid://bwqcfomls0j57" path="res://world/base/base_camera_settings.tres" id="4_k1idd"]
 [ext_resource type="Script" uid="uid://cvvof6xkg7iys" path="res://scene_management/_script/scene_change/scene_change_trigger.gd" id="6_prw1g"]
 [ext_resource type="Script" uid="uid://c12mfuwapm0ko" path="res://scene_management/_script/scene_change/scene_change_data.gd" id="7_lrqa8"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://ff2xbl1qm1j1" path="res://scene_management/screen_transition/st_quick_fade_to_black.tscn" id="8_wjtuv"]
 [ext_resource type="Resource" uid="uid://bu7tksp5p5nqv" path="res://system/event_manager.tres" id="9_0868b"]
 [ext_resource type="PackedScene" uid="uid://dgjj6ix2mlftp" path="res://character/opal/act_opal.tscn" id="9_k1idd"]
+[ext_resource type="Material" uid="uid://d2ecuh58bhjv3" path="res://_asset/_general/material/m_debug_transparent.tres" id="12_lrqa8"]
 
 [sub_resource type="Resource" id="Resource_apvc3"]
 script = ExtResource("3_ag7fb")
@@ -82,7 +83,16 @@ environment = ExtResource("3_kmfm1")
 
 [node name="mod_env_world_mall_bookstore" parent="===ENVIRONMENT========/Model" parent_id_path=PackedInt32Array(1153107026) index="0" unique_id=555682233 instance=ExtResource("4_8q88v")]
 
-[node name="Walls" parent="===ENVIRONMENT========/Model/mod_env_world_mall_bookstore" index="1" unique_id=37990520]
+[node name="BiPartingDoor_Door_001" parent="===ENVIRONMENT========/Model/mod_env_world_mall_bookstore/BookstoreDoor/BiPartingDoor_001" parent_id_path=PackedInt32Array(555682233, 1159963997) index="0" unique_id=1644094131]
+surface_material_override/0 = ExtResource("12_lrqa8")
+
+[node name="BiPartingDoor_Frame_001" parent="===ENVIRONMENT========/Model/mod_env_world_mall_bookstore/BookstoreDoor/BiPartingDoor_001" parent_id_path=PackedInt32Array(555682233, 1159963997) index="2" unique_id=765810558]
+surface_material_override/0 = ExtResource("12_lrqa8")
+
+[node name="BiPartingDoor_Track_001" parent="===ENVIRONMENT========/Model/mod_env_world_mall_bookstore/BookstoreDoor/BiPartingDoor_001" parent_id_path=PackedInt32Array(555682233, 1159963997) index="3" unique_id=1761223652]
+surface_material_override/0 = ExtResource("12_lrqa8")
+
+[node name="Walls" parent="===ENVIRONMENT========/Model/mod_env_world_mall_bookstore" index="19" unique_id=1351486177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.060871124, 0.030015945, -0.055117607)
 instance_shader_parameters/ColorParameter = Color(0.3254902, 0.48235294, 0.3372549, 1)
 surface_material_override/0 = ExtResource("8_ag7fb")

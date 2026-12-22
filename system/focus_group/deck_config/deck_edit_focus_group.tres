@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FocusGroup" format=3 uid="uid://bp5yq1aengul5"]
+
+[ext_resource type="Script" uid="uid://ds2g4jk5n5nx" path="res://system/script/focus_group/focus_group.gd" id="1_k4i3i"]
+
+[resource]
+script = ExtResource("1_k4i3i")
+metadata/_custom_type_script = "uid://ds2g4jk5n5nx"

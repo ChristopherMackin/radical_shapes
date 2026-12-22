@@ -183,3 +183,20 @@ static func get_animation_library_path_from_animation(animation_player: Animatio
 					return "%s/%s" %[library_name, anim_name]
 	
 	return ""
+
+static func get_all_resources_of_type(path: String, type: Variant) -> Array:
+	var results: Array = []
+	
+	# list_directory returns original filenames even in exported builds
+	for item in ResourceLoader.list_directory(path):
+		var full_path := path.path_join(item)
+		
+		# Subdirectories returned by list_directory end with a trailing slash "/"
+		if item.ends_with("/"):
+			results.append_array(get_all_resources_of_type(full_path, type))
+		elif item.get_extension() in ["tres", "res"]:
+			var res := ResourceLoader.load(full_path)
+			if res and res.get_script() == type:
+				results.append(res)
+				
+	return results

@@ -2,22 +2,23 @@
 
 [ext_resource type="PackedScene" uid="uid://bjv4hqyvjwdsh" path="res://world/base/lvl_world_base.tscn" id="1_nmcqg"]
 [ext_resource type="Resource" uid="uid://cmf5w0tdyxa04" path="res://world/mall/rental_store/bb_world_mall_rental_store.tres" id="2_mupcx"]
-[ext_resource type="Script" uid="uid://dcyrmp3ja8f55" path="res://system/script/save/save_data.gd" id="2_uk00k"]
-
-[sub_resource type="Resource" id="Resource_an6ox"]
-script = ExtResource("2_uk00k")
-should_save_data = false
-should_load_data = false
-path = "world/mall/bb_world_rental_store.res"
-resource = ExtResource("2_mupcx")
-metadata/_custom_type_script = "uid://dcyrmp3ja8f55"
+[ext_resource type="Environment" uid="uid://d2ej1c3jw7pkw" path="res://world/base/indoor_environment_default.tres" id="3_by7w3"]
+[ext_resource type="PackedScene" uid="uid://cyqchchcn2d64" path="res://_asset/world/mall/mod_env_world_mall_rental_store.glb" id="4_f3c8r"]
 
 [node name="WorldLevel" unique_id=2041049828 instance=ExtResource("1_nmcqg")]
 
-[node name="SaveManager" parent="===MANAGER========" parent_id_path=PackedInt32Array(1947846897) index="0" unique_id=1041070775]
-save_data_list = Array[ExtResource("2_uk00k")]([SubResource("Resource_an6ox")])
+[node name="DebugEventManager" parent="===DEBUG========" parent_id_path=PackedInt32Array(1940565046) index="0" unique_id=1296634209]
+btn_continue = Callable()
+btn_skip = Callable()
+btn_cancel = Callable()
+btn_event_factory = Callable()
 
-[node name="SceneLoadManager" parent="===MANAGER========" parent_id_path=PackedInt32Array(1947846897) index="1" unique_id=991142355]
+[node name="SceneLoadManager" parent="===MANAGER========" parent_id_path=PackedInt32Array(1947846897) index="0" unique_id=991142355]
 blackboard = ExtResource("2_mupcx")
+
+[node name="WorldEnvironment" parent="===WORLD========" parent_id_path=PackedInt32Array(1848467908) index="0" unique_id=1940585086]
+environment = ExtResource("3_by7w3")
+
+[node name="mod_env_world_mall_rental_store" parent="===ENVIRONMENT========/Model" parent_id_path=PackedInt32Array(1153107026) index="0" unique_id=1307979868 instance=ExtResource("4_f3c8r")]
 
 [editable path="===UI========/DialogueArea"]

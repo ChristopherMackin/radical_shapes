@@ -85,6 +85,8 @@ func select(what: String = "play"):
 		var property_name = focused_node.get_meta("focus_property")
 		if property_name && property_name in focused_node:
 			property = focused_node.get(property_name)
+		elif property_name == "self":
+			property = focused_node
 	
 	if focused_node.has_meta("focus_type"):
 		focus_type = focused_node.get_meta("focus_type")
