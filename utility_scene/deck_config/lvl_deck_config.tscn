@@ -3,11 +3,12 @@
 [ext_resource type="Theme" uid="uid://c8qmn8ulyc5k6" path="res://_general/style/default_theme.tres" id="1_1itdy"]
 [ext_resource type="Shader" uid="uid://bg84ssrb5je88" path="res://_general/style/sh_panning_background.gdshader" id="2_kt1kv"]
 [ext_resource type="Texture2D" uid="uid://cxtkbsww5cbd3" path="res://_asset/_general/texture/menu/t_menu_background.png" id="3_72bvg"]
+[ext_resource type="Resource" uid="uid://bw802v0n7i5er" path="res://system/input/ih_deck_config.tres" id="3_pvjby"]
 [ext_resource type="Script" uid="uid://q6qi7xe21gbk" path="res://vertical_tab_menu.gd" id="4_72bvg"]
 [ext_resource type="Script" uid="uid://bojj5s0o4f2s3" path="res://system/script/input/world_input_manager.gd" id="5_woash"]
-[ext_resource type="Resource" uid="uid://coqtgijiyc02d" path="res://system/input/ih_selection_manager.tres" id="6_f5qpi"]
 [ext_resource type="Script" uid="uid://c50tt75fjnh80" path="res://utility_scene/deck_config/deck_config_handler.gd" id="6_g3aw3"]
 [ext_resource type="PackedScene" uid="uid://cfsthtjielxf0" path="res://_general/packed_scene/ui/vertical_tab.tscn" id="9_folvr"]
+[ext_resource type="Resource" uid="uid://du7v681udlei1" path="res://system/focus_group/deck_config/vertical_tab_menu_focus_group.tres" id="10_0nknd"]
 [ext_resource type="Script" uid="uid://sl0hetkreudh" path="res://utility_scene/deck_config/card_edit_panel.gd" id="10_qsg85"]
 [ext_resource type="Resource" uid="uid://evvcgq6ixern" path="res://system/focus_group/deck_config/card_edit_focus_group.tres" id="11_pvjby"]
 [ext_resource type="PackedScene" uid="uid://cqehj41kguww7" path="res://_general/packed_scene/ui/card_base_card.tscn" id="11_ujg6l"]
@@ -33,7 +34,7 @@ theme = ExtResource("1_1itdy")
 
 [node name="InputManager" type="Node" parent="." unique_id=100675696]
 script = ExtResource("5_woash")
-active_handler = ExtResource("6_f5qpi")
+active_handler = ExtResource("3_pvjby")
 metadata/_custom_type_script = "uid://bojj5s0o4f2s3"
 
 [node name="Background" type="TextureRect" parent="." unique_id=245519842]
@@ -72,8 +73,9 @@ script = ExtResource("6_g3aw3")
 card_edit_focus_group = ExtResource("11_pvjby")
 deck_edit_focus_group = ExtResource("15_2ho7j")
 debate_test_focus_group = ExtResource("17_0nknd")
+vertical_tab_menu_focus_group = ExtResource("10_0nknd")
 vertical_tab_menu = NodePath("MarginContainer/HBoxContainer/VerticalTabMenu")
-input_handler = ExtResource("6_f5qpi")
+input_handler = ExtResource("3_pvjby")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/DeckConfigMenu" unique_id=602607693]
 self_modulate = Color(1, 1, 1, 0.70980394)

@@ -1,19 +1,12 @@
 [gd_scene format=3 uid="uid://cfsthtjielxf0"]
 
-[ext_resource type="Script" uid="uid://dc8gq2l3o144t" path="res://system/script/focus_group/focus_group_signal_node.gd" id="1_l5n7s"]
+[ext_resource type="Theme" uid="uid://c8qmn8ulyc5k6" path="res://_general/style/default_theme.tres" id="1_kbs2c"]
 
 [node name="Tab" type="Button" unique_id=1628787810]
 custom_minimum_size = Vector2(0, 120)
-focus_mode = 0
+theme = ExtResource("1_kbs2c")
 theme_type_variation = &"VerticalTab"
 theme_override_font_sizes/font_size = 52
 toggle_mode = true
 text = "Tab"
 metadata/focus_property = "self"
-
-[node name="FocusGroupSignalNode" type="Node" parent="." unique_id=1552277508]
-script = ExtResource("1_l5n7s")
-metadata/_custom_type_script = "uid://dc8gq2l3o144t"
-
-[connection signal="on_focus_entered" from="FocusGroupSignalNode" to="." method="set_theme_type_variation" binds= ["VerticalTabFocused"]]
-[connection signal="on_focus_exited" from="FocusGroupSignalNode" to="." method="set_theme_type_variation" binds= ["VerticalTab"]]

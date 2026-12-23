@@ -9,7 +9,7 @@ extends Panel
 var card_base_card_array: Array[CardBaseCard]
 
 func _ready() -> void:
-	_set_up_focus_group.call_deferred()
+	_set_up_focus_group()
 	
 func _set_up_focus_group() -> void:
 	var card_base_array : Array[CardBase]
@@ -21,6 +21,4 @@ func _set_up_focus_group() -> void:
 		card_base_card_array.append(instance)
 	
 	card_base_array.reverse()
-	var nodes = card_base_card_array + vertical_tab_menu.tabs
-	Util.set_up_focus_connections(nodes)
-	focus_group.focus(card_base_card_array[0])
+	focus_group.node_collection.assign(card_base_card_array)

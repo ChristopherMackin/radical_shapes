@@ -8,3 +8,9 @@ signal on_handler_deselected
 
 func handle_input(delta):
 	on_handle_input.emit(delta, Input)
+
+func select_handler():
+	on_handler_selected.emit()
+
+func deselect_handler():
+	on_handler_deselected.emit()

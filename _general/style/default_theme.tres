@@ -71,6 +71,13 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eex7"]
+bg_color = Color(0.11372549, 0.0627451, 0.039215688, 0.99215686)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 20
@@ -87,6 +94,16 @@ corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyg1k"]
 bg_color = Color(0.2, 0.2, 0.2, 0.5764706)
+corner_radius_top_left = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6kdem"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.99607843, 0.69411767, 0.26666668, 1)
 corner_radius_top_left = 20
 corner_radius_bottom_left = 20
 
@@ -156,6 +173,8 @@ Button/styles/normal = SubResource("StyleBoxFlat_7qvkl")
 Button/styles/pressed = SubResource("StyleBoxFlat_1ub6t")
 Card/base_type = &"Panel"
 Card/styles/panel = SubResource("StyleBoxFlat_lvtdw")
+CardFocused/base_type = &"Panel"
+CardFocused/styles/panel = SubResource("StyleBoxFlat_8eex7")
 FlowContainer/constants/h_separation = 10
 FlowContainer/constants/v_separation = 10
 MarginContainer/constants/margin_bottom = 20
@@ -167,6 +186,7 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_pcm4m")
 RichTextLabel/colors/default_color = Color(0.137255, 0.0862745, 0.0588235, 1)
 VerticalTab/base_type = &"Button"
 VerticalTab/styles/disabled = SubResource("StyleBoxFlat_pyg1k")
+VerticalTab/styles/focus = SubResource("StyleBoxFlat_6kdem")
 VerticalTab/styles/normal = SubResource("StyleBoxFlat_c3uih")
 VerticalTab/styles/pressed = SubResource("StyleBoxFlat_ahmo8")
 VerticalTabFocused/base_type = &"Button"

@@ -26,6 +26,7 @@ point_count = 3
 [node name="CardBaseCard" type="Panel" unique_id=1933870167 node_paths=PackedStringArray("card_base_ui")]
 self_modulate = Color(0.9647059, 0.9647059, 0.9647059, 1)
 custom_minimum_size = Vector2(350, 450)
+focus_mode = 2
 theme = ExtResource("1_e6bue")
 theme_type_variation = &"Card"
 script = ExtResource("1_7i6ld")
@@ -249,6 +250,7 @@ script = ExtResource("10_jlyoa")
 [node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=605126122]
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 0
 text = "Open In Editor"
 
 [node name="FocusGroupSignalNode" type="Node" parent="." unique_id=1835399219]
@@ -256,3 +258,5 @@ script = ExtResource("16_phxjw")
 metadata/_custom_type_script = "uid://dc8gq2l3o144t"
 
 [connection signal="on_label_updated" from="MarginContainer/VBoxContainer/Card/CardBG/CostOutline/Cost/CostText" to="MarginContainer/VBoxContainer/Card/CardBG/CostOutline/Cost/CostText/ScaleControl" method="animate_scale" unbinds=1]
+[connection signal="on_focus_entered" from="FocusGroupSignalNode" to="." method="set_theme_type_variation" binds= ["CardFocused"]]
+[connection signal="on_focus_exited" from="FocusGroupSignalNode" to="." method="set_theme_type_variation" binds= ["Card"]]

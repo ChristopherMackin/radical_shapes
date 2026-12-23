@@ -21,7 +21,7 @@ var lock : Lock = Lock.new()
 
 func _ready():
 	super._ready()
-	on_group_deselected()
+	on_group_removed()
 	
 	for child in card_parent.get_children():
 		child.queue_free()
@@ -29,13 +29,13 @@ func _ready():
 	card_parent.sort_children.connect(set_up_focus_connections, CONNECT_DEFERRED)
 	
 	focus_group.on_select.connect(on_select)
-	focus_group.on_group_selected.connect(on_group_selected)
-	focus_group.on_group_deselected.connect(on_group_deselected)
+	focus_group.on_group_added.connect(on_group_added)
+	focus_group.on_group_removed.connect(on_group_removed)
 
-func on_group_selected():
+func on_group_added():
 	self.modulate = selectable_color
 
-func on_group_deselected():
+func on_group_removed():
 	self.modulate = not_selectable_color
 
 func on_select(data, what: String, _focus_type : String):

@@ -30,6 +30,7 @@ SceneManager="*res://scene_management/scene_manager.tscn"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 SaveDataGlobalList="*res://system/script/save/save_data_global_list.gd"
 Global="*uid://c1g2ds752pr5"
+FocusActionBlocker="*uid://bb7llxtiqo6d8"
 
 [debug]
 

@@ -6,9 +6,9 @@ class_name InputManager
 	set(val):
 		if active_handler == val: return
 		
-		if active_handler != null: active_handler.on_handler_deselected.emit()
+		if active_handler != null: active_handler.deselect_handler()
 		active_handler = val
-		if active_handler != null: active_handler.on_handler_selected.emit()
+		if active_handler != null: active_handler.select_handler()
 
 func _process(delta):
 	if active_handler:
