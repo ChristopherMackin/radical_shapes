@@ -16,7 +16,6 @@ class_name HandUi
 @export var not_selectable_color: Color = Color.DARK_GRAY
 
 var cards_ui : Array[CardUi]
-
 var lock : Lock = Lock.new()
 
 func _ready():
@@ -29,8 +28,6 @@ func _ready():
 	card_parent.sort_children.connect(set_up_focus_connections, CONNECT_DEFERRED)
 	
 	focus_group.on_select.connect(on_select)
-	focus_group.on_group_added.connect(on_group_added)
-	focus_group.on_group_removed.connect(on_group_removed)
 
 func on_group_added():
 	self.modulate = selectable_color
@@ -82,8 +79,7 @@ func set_up_focus_connections():
 			card_ui.focus_neighbor_right = next_path
 		i += 1
 	
-	if focus_group.focused_node == null && cards_ui.size() > 0:
-		focus_group.focus(cards_ui[0])
+	focus_group.replace_node_collection(cards_ui)
 
 func clear_hand():
 	for child in cards_ui:
@@ -116,11 +112,6 @@ func _pop_card(card : Card) -> CardUi:
 	
 	var card_ui: CardUi = matching[0] 
 	var card_index = cards_ui.find(card_ui)
-	
-	var new_focus = null
-	if cards_ui[card_index].focus_previous: new_focus = get_node_or_null(cards_ui[card_index].focus_previous)
-	elif cards_ui[card_index].focus_next: new_focus = get_node_or_null(cards_ui[card_index].focus_next)
-	focus_group.focus(new_focus) 
 	
 	card_ui.reparent(self)
 	cards_ui.remove_at(card_index)
@@ -157,9 +148,6 @@ func _update_card(card: Card):
 	card_ui.rotation = old_card_ui.rotation
 		
 	cards_ui[card_index] = card_ui
-	
-	if focus_group.focused_node == old_card_ui:
-		focus_group.focus(card_ui)
 	
 	old_card_ui.queue_free()
 	

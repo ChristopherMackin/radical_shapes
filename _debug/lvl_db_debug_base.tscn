@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://db6exlegr7inp" path="res://_debug/script/debug_event_manager.gd" id="1_g7f50"]
 [ext_resource type="Resource" uid="uid://bxdnjlvt3iyth" path="res://system/debate_manager.tres" id="8_6nbcx"]
+[ext_resource type="Script" uid="uid://doyw5tgh2421n" path="res://system/script/input/input_handler.gd" id="10_bu001"]
 [ext_resource type="Script" uid="uid://xhjdfq3aubk1" path="res://scene_management/_script/scene_load_manager.gd" id="10_unvun"]
 [ext_resource type="Resource" uid="uid://bu7tksp5p5nqv" path="res://system/event_manager.tres" id="11_a6qb7"]
+[ext_resource type="Resource" uid="uid://h1t8uw6k8u5p" path="res://system/input/ih_debate_selection.tres" id="12_2c7ix"]
 [ext_resource type="Script" uid="uid://dkdsd0gpfl4lq" path="res://debate/_script/subscriber/node_based/debate_initiator_debate_subscriber.gd" id="13_xhdbe"]
 [ext_resource type="Resource" uid="uid://b51gfuqtvp857" path="res://system/debate_settings.tres" id="14_k7s7c"]
 [ext_resource type="Resource" uid="uid://byrpux6co0rrw" path="res://player/char_player.tres" id="15_568vc"]
 [ext_resource type="Script" uid="uid://dhulr5f133qcw" path="res://debate/_script/subscriber/node_based/debate_scene_manager.gd" id="17_f54pm"]
 [ext_resource type="Script" uid="uid://bojj5s0o4f2s3" path="res://system/script/input/world_input_manager.gd" id="20_31b3e"]
 [ext_resource type="Resource" uid="uid://b8k75f7jcqxj5" path="res://system/input/ih_dialogue_action.tres" id="20_usv4l"]
-[ext_resource type="Resource" uid="uid://coqtgijiyc02d" path="res://system/input/ih_selection_manager.tres" id="21_yipn1"]
 [ext_resource type="Script" uid="uid://syaosi1lkwul" path="res://debate/_script/ui/selection_manager.gd" id="22_ln8jp"]
 [ext_resource type="Resource" uid="uid://beevy52aqog34" path="res://player/br_player.tres" id="23_hgvdd"]
 [ext_resource type="Resource" uid="uid://vxjneadxt621" path="res://system/focus_group/hand_focus_group.tres" id="24_4vmb6"]
@@ -20,6 +21,10 @@
 [ext_resource type="Resource" uid="uid://8fi1d2l5sq45" path="res://system/focus_group/suit_focus_group.tres" id="27_yps1x"]
 [ext_resource type="Script" uid="uid://bqa5o66nsm0hq" path="res://system/script/save/save_scene_manager.gd" id="28_xksov"]
 [ext_resource type="Script" uid="uid://cvn62i76f5di" path="res://_debug/text_based_event_subscriber.gd" id="29_prsbd"]
+
+[sub_resource type="Resource" id="Resource_saxet"]
+script = ExtResource("10_bu001")
+metadata/_custom_type_script = "uid://doyw5tgh2421n"
 
 [sub_resource type="Theme" id="Theme_efa3k"]
 MarginContainer/constants/margin_bottom = 40
@@ -60,11 +65,11 @@ metadata/_custom_type_script = "uid://dhulr5f133qcw"
 
 [node name="InputManager" type="Node" parent="===MANAGER========" unique_id=233808309]
 script = ExtResource("20_31b3e")
-active_handler = ExtResource("21_yipn1")
+active_handler = SubResource("Resource_saxet")
 
 [node name="SelectionManager" type="Node" parent="===MANAGER========" unique_id=1647373781 node_paths=PackedStringArray("play_area_selector", "card_selector", "suit_selector")]
 script = ExtResource("22_ln8jp")
-input_handler = ExtResource("21_yipn1")
+input_handler = ExtResource("12_2c7ix")
 player_brain = ExtResource("23_hgvdd")
 hand_ui_focus_group = ExtResource("24_4vmb6")
 play_area_selector_focus_group = ExtResource("25_hlh46")

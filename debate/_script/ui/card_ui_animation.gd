@@ -25,6 +25,8 @@ var initial_position: Vector2
 @export var shake_duration: float = 0.3
 @export var shake_count: int = 8
 
+var is_being_destroyed: bool = false
+
 var tween: Tween:
 	set(val):
 		Util.optional_disconnect(tween, "finished", destroy_tween)
@@ -67,8 +69,9 @@ func on_card_removed():
 	print("CARD REMOVED")
 
 func on_card_played():
-	gyro = true
+	is_being_destroyed = true
 	if tween: tween.kill()
+	gyro = true
 	
 	card_base.set_z_index(0)
 	card_base.modulate = Color(.7,.7,.7)
@@ -89,16 +92,20 @@ func on_card_held():
 	print("HOLD CARD")
 
 func _on_focus_entered():
-	gyro = true
+	if is_being_destroyed: return
+	
 	if tween: tween.kill()
+	gyro = true
 	tween = _get_tween()
 	tween.tween_property(card_base, "position", initial_position + focus_move_amount, focus_tween_speed)
 	
 	card_base.set_z_index(1)
 
 func _on_focus_exited():
-	gyro = false
+	if is_being_destroyed: return
+	
 	if tween: tween.kill()
+	gyro = false
 	tween = _get_tween()
 	tween.tween_property(card_base, "position", initial_position, focus_tween_speed)
 	

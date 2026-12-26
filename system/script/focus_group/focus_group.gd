@@ -3,25 +3,34 @@ extends Resource
 class_name FocusGroup
 
 signal on_select(data : Variant, what: String, type : String)
+signal on_node_collection_changed(removed_nodes: Array, added_nodes: Array)
 
 var priority_node: Node:
 	get:
 		if priority_node: return priority_node
-		return node_collection[0] if node_collection.size() > 0 else null
+		return _node_collection[0] if _node_collection.size() > 0 else null
 	set(val):
 		priority_node = val
-		if !node_collection.has(priority_node):
-			node_collection.append(priority_node)
+		if !_node_collection.has(priority_node):
+			_node_collection.append(priority_node)
+var cancel_node: Node
+var submit_node: Node
 
-var node_collection: Array[Node] = []:
-	set(val):
-		node_collection = val
-		print(val)
-		if !node_collection.has(priority_node):
-			priority_node = null
+var _node_collection: Array[Node] = []
+
+func append_items_to_node_collection(items: Array):
+	var old_list = _node_collection.duplicate()
+	_node_collection += items
+	_node_collection = Util.get_unique_elements(_node_collection)
+	on_node_collection_changed.emit([], Util.array_difference(_node_collection, old_list))
+
+func replace_node_collection(items: Array):
+	var old_list = _node_collection.duplicate()
+	_node_collection.assign(items)
+	on_node_collection_changed.emit(Util.array_difference(old_list, _node_collection), Util.array_difference(_node_collection, old_list))
 
 func select(node: Node, what: String = "play"):
-	if !node_collection.has(node): return
+	if !_node_collection.has(node): return
 	
 	var property = null
 	var focus_type = "default"

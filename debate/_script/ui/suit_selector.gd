@@ -40,10 +40,8 @@ func _add_suit(suit : Suit):
 func open_selector(suit_array : Array[Suit], visible_to_player : bool = true):
 	for suit in suit_array:
 		_add_suit(suit)
-		
-	Util.set_up_focus_connections.call_deferred(banners_ui)
 	
-	focus_group.focused_node = banners_ui[0]
+	focus_group.replace_node_collection(banners_ui)
 	focus_group.on_select.connect(on_select)
 	
 	visible = true

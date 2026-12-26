@@ -37,8 +37,7 @@ func open_selector(tokens : Array[Token]):
 		selectors.append(selector)
 		selector.token = token_3d.token
 	
-	Util.set_up_focus_connections(selectors)
-	focus_group.focused_node = selectors[0]
+	focus_group.replace_node_collection(tokens_3d)
 
 func _clear_card_container():
 	for selector in selectors: selector.queue_free()

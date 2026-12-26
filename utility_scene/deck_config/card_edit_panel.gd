@@ -21,4 +21,4 @@ func _set_up_focus_group() -> void:
 		card_base_card_array.append(instance)
 	
 	card_base_array.reverse()
-	focus_group.node_collection.assign(card_base_card_array)
+	focus_group.replace_node_collection(card_base_card_array)

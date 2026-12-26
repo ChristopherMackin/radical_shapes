@@ -42,6 +42,7 @@ func _add_card(card : Card):
 	cards_ui.append(card_ui)
 
 func open_selector(cards : Array[Card], visible_to_player : bool, mode: Const.SelectionAction, amount: int = -1, min_amount: int = -1):
+	_clear_card_container()
 	for card in cards:
 		_add_card(card)
 	
@@ -49,8 +50,7 @@ func open_selector(cards : Array[Card], visible_to_player : bool, mode: Const.Se
 		Const.SelectionAction.VIEW:
 			submit_button.visible = true
 			
-			Util.set_up_focus_connections.call_deferred([submit_button])
-			focus_group.focus(submit_button)
+			focus_group.replace_node_collection([submit_button])
 			
 			selection_callable = select_view
 		
@@ -61,8 +61,7 @@ func open_selector(cards : Array[Card], visible_to_player : bool, mode: Const.Se
 			if amount == 1 and min_amount == 1:
 				submit_button.visible = false
 				
-				Util.set_up_focus_connections.call_deferred(cards_ui)
-				focus_group.focused_node = cards_ui[0]
+				focus_group.replace_node_collection(cards_ui)
 				
 				selection_callable = select_single
 			else:
@@ -71,8 +70,7 @@ func open_selector(cards : Array[Card], visible_to_player : bool, mode: Const.Se
 				var focus_items : Array[Control] = []
 				focus_items.append_array(cards_ui)
 				focus_items.append(submit_button)
-				Util.set_up_focus_connections.call_deferred(focus_items)
-				focus_group.focused_node = cards_ui[0]
+				focus_group.replace_node_collection(focus_items)
 				
 				for card_ui in cards_ui:
 					card_ui.modulate = Color.GRAY
@@ -82,27 +80,24 @@ func open_selector(cards : Array[Card], visible_to_player : bool, mode: Const.Se
 			
 	visible = true
 
-func close_selector():
-	visible = false
-	_clear_card_container()
-
 func on_select(data, what: String, focus_type : String):
 	if what == "play": selection_callable.call(data, what, focus_type)
 
 func select_view(data, what: String, focus_type : String):
 	player_brain.make_selection(null)
-	close_selector()
+	visible = false
 
 func select_single(data, what: String, focus_type : String):
 	if player_brain.make_selection(SelectionResponse.new([data])):
-		close_selector()
+		visible = false
+
 
 func select_multi(data, what: String, focus_type : String):
 	if focus_type == "submit":
 		if min_amount != -1 or min_amount > selection_array.size(): return
 		
 		if player_brain.make_selection(SelectionResponse.new(selection_array)):
-			close_selector()
+			visible = false
 	else:
 		var card_ui_index = cards_ui.map(func(x): return x.card).find(data)
 		var card_ui = cards_ui[card_ui_index]

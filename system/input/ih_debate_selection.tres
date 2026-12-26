@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SelectionInputHandler" format=3 uid="uid://h1t8uw6k8u5p"]
+
+[ext_resource type="Script" uid="uid://ds2g4jk5n5nx" path="res://system/script/focus_group/focus_group.gd" id="1_uqids"]
+[ext_resource type="Script" uid="uid://bfut3gebhulk1" path="res://system/script/input/selection_input_handler.gd" id="2_2elic"]
+
+[resource]
+script = ExtResource("2_2elic")
+metadata/_custom_type_script = "uid://bfut3gebhulk1"
