@@ -10,16 +10,14 @@ class_name SaveData
 		path = val
 		if !path: return
 		resource_name = Util.get_file_name(path)
-var full_path:
-	get: return Const.save_path + path
 @export var resource : Resource
 
-func save_data():
+func save_data(full_path: String):
 	if !ResourceLoader.exists(full_path):
 		DirAccess.make_dir_recursive_absolute(full_path.get_base_dir()) 
 	ResourceSaver.save(resource, full_path)
 
-func load_data():
+func load_data(full_path: String):
 	if !ResourceLoader.exists(full_path):
 		DirAccess.make_dir_recursive_absolute(full_path.get_base_dir()) 
 		ResourceSaver.save(resource, full_path)

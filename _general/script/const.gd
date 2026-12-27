@@ -2,9 +2,6 @@ extends Object
 
 class_name Const
 
-const save_path : String = "res://_save/"
-#const save_path : String = "user://save/"
-
 enum Tag {
 	BASIC,
 	EVIDENCE,
