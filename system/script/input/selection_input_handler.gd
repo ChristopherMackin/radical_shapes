@@ -46,6 +46,10 @@ func get_new_focus(previous_focus: Node = null) -> Node:
 		refresh_focus_list()
 		for group in removed_groups: remove_group.call_deferred(group)
 		for group in new_groups: add_group.call_deferred(group)
+		
+		#This ensures if you are going back to the same group, it will grab focus if the node in question has been removed
+		if !focused_node || !focused_node in focus_node_list: 
+			focused_node = get_new_focus()
 
 func refresh_focus_list():
 	focus_node_list.assign(Util.get_unique_elements(

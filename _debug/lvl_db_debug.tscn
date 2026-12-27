@@ -8,10 +8,13 @@
 [ext_resource type="Resource" uid="uid://c0jua2cphnqw6" path="res://system/blackboard/bb_global.tres" id="4_ew0wg"]
 [ext_resource type="Resource" uid="uid://beevy52aqog34" path="res://player/br_player.tres" id="5_vl5uf"]
 [ext_resource type="Script" uid="uid://b0gx18dmx3sv3" path="res://character/script/character.gd" id="6_gjvsf"]
-[ext_resource type="Resource" uid="uid://dv86ada6flar5" path="res://player/dk_default.tres" id="6_h52et"]
 [ext_resource type="Script" uid="uid://bkr7ctg24gqrv" path="res://character/script/contestant_status_effect.gd" id="7_ew0wg"]
+[ext_resource type="Script" uid="uid://bcrhpdjlreow5" path="res://system/script/card/card_deck_config.gd" id="8_62oe0"]
 [ext_resource type="Script" uid="uid://bd0ju0w2rhsap" path="res://character/script/brain/card_brain/card_brain.gd" id="9_h52et"]
+[ext_resource type="Resource" uid="uid://dywkncxr0n466" path="res://system/card/doubt/c_doubt_basic.tres" id="9_nndjf"]
 [ext_resource type="Script" uid="uid://dkdm41jv3q6k5" path="res://system/script/card/card_array_filter/card_array_filter.gd" id="10_h52et"]
+[ext_resource type="Resource" uid="uid://ci2j8qedtvg5d" path="res://system/card/_shape/c_shape_on_discard_move_1_token.tres" id="10_xi2oi"]
+[ext_resource type="Script" uid="uid://dhdtv0v6h0rkq" path="res://system/script/deck/deck.gd" id="11_ar6ad"]
 [ext_resource type="Script" uid="uid://0e1gjtguil2i" path="res://system/script/card/card_array_filter/cost_card_array_filter.gd" id="11_lhkuc"]
 [ext_resource type="Script" uid="uid://u2qe3umje30j" path="res://character/script/brain/card_brain/filter_card_brain.gd" id="12_kteli"]
 [ext_resource type="Script" uid="uid://boqox7i13fuhd" path="res://character/script/brain/card_brain/bucket_card_brain.gd" id="12_ncwtg"]
@@ -32,11 +35,27 @@ rule = SubResource("Resource_h52et")
 event = ExtResource("2_kteli")
 metadata/_custom_type_script = "uid://c2ote8d3tq7pk"
 
+[sub_resource type="Resource" id="Resource_pqf4j"]
+resource_name = "5 Basic Doubt"
+script = ExtResource("8_62oe0")
+base = ExtResource("9_nndjf")
+count = 5
+
+[sub_resource type="Resource" id="Resource_kc2qy"]
+resource_name = "5 Self Control"
+script = ExtResource("8_62oe0")
+base = ExtResource("10_xi2oi")
+count = 5
+
+[sub_resource type="Resource" id="Resource_txx76"]
+script = ExtResource("11_ar6ad")
+composition_card_deck_config_array = Array[ExtResource("8_62oe0")]([SubResource("Resource_pqf4j"), SubResource("Resource_kc2qy")])
+
 [sub_resource type="Resource" id="Resource_c2etq"]
 script = ExtResource("6_gjvsf")
 name = "Joy"
 brain = ExtResource("5_vl5uf")
-deck = ExtResource("6_h52et")
+deck = SubResource("Resource_txx76")
 blackboard = ExtResource("4_ew0wg")
 
 [sub_resource type="Resource" id="Resource_3851h"]
