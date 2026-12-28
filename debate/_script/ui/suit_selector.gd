@@ -50,7 +50,7 @@ func close_selector():
 	visible = false
 	_clear_banners()
 
-func on_select(data, what, focus_type : String):
+func on_select(node, data, what, focus_type : String):
 	if what != "play":
 		return
 	

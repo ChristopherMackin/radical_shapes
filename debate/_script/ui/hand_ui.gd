@@ -35,7 +35,7 @@ func on_group_added():
 func on_group_removed():
 	self.modulate = not_selectable_color
 
-func on_select(data, what: String, _focus_type : String):
+func on_select(caller: Node, data, what: String, _focus_type : String):
 	player_brain.make_selection(SelectionResponse.new(data, what))
 
 func update_hand(hand : CardCollection):

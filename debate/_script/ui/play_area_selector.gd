@@ -2,7 +2,7 @@ extends Control
 
 class_name PlayAreaSelector
 
-func on_select(data, what: String, focus_type : String):
+func on_select(caller: Node, data, what: String, focus_type : String):
 	pass
 
 func open_selector(tokens : Array[Token]):

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dtm7fd5c6dwlf"]
+
+[ext_resource type="Script" uid="uid://bojj5s0o4f2s3" path="res://system/script/input/world_input_manager.gd" id="1_1ph34"]
+[ext_resource type="Theme" uid="uid://c8qmn8ulyc5k6" path="res://_general/style/default_theme.tres" id="1_qp8ki"]
+[ext_resource type="Script" uid="uid://c7ca83j102qk3" path="res://utility_scene/title_screen.gd" id="2_7f2d7"]
+[ext_resource type="Shader" uid="uid://bg84ssrb5je88" path="res://_general/style/sh_panning_background.gdshader" id="3_7f2d7"]
+[ext_resource type="Resource" uid="uid://4fvcolc7eobp" path="res://system/input/ih_title_screen.tres" id="4_80sqv"]
+[ext_resource type="Texture2D" uid="uid://cxtkbsww5cbd3" path="res://_asset/_general/texture/menu/t_menu_background.png" id="4_d2mon"]
+[ext_resource type="Script" uid="uid://ctdeuhimtruq3" path="res://utility_scene/simple_input_group_handler.gd" id="7_d2mon"]
+[ext_resource type="Resource" uid="uid://dc10ndd5683dq" path="res://system/focus_group/fg_title_screen.tres" id="8_80sqv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_80sqv"]
+shader = ExtResource("3_7f2d7")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/direction = Vector2(2, 1)
+shader_parameter/speed_scale = 0.05
+
+[node name="LvlTitleScreen" type="Control" unique_id=629182029]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_qp8ki")
+script = ExtResource("2_7f2d7")
+
+[node name="InputManager" type="Node" parent="." unique_id=306245066]
+script = ExtResource("1_1ph34")
+active_handler = ExtResource("4_80sqv")
+metadata/_custom_type_script = "uid://bojj5s0o4f2s3"
+
+[node name="Background" type="TextureRect" parent="." unique_id=82561854]
+material = SubResource("ShaderMaterial_80sqv")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_d2mon")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="BackgroundFade" type="ColorRect" parent="." unique_id=1655261860]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.5686275)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=930208359]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 0
+offset_left = 390.0
+offset_top = 91.0
+offset_right = 1530.0
+offset_bottom = 322.0
+theme_override_font_sizes/normal_font_size = 200
+text = "Radical Shapes"
+scroll_active = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=640833509]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 437.0
+offset_right = 1160.0
+offset_bottom = 947.0
+alignment = 1
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=110649106]
+custom_minimum_size = Vector2(400, 120)
+layout_mode = 2
+text = "Continue"
+script = ExtResource("7_d2mon")
+focus_group = ExtResource("8_80sqv")
+
+[node name="NewGame" type="Button" parent="VBoxContainer" unique_id=1741347744]
+custom_minimum_size = Vector2(400, 120)
+layout_mode = 2
+text = "New Game"
+script = ExtResource("7_d2mon")
+focus_group = ExtResource("8_80sqv")
+
+[node name="LoadGame" type="Button" parent="VBoxContainer" unique_id=959965015]
+custom_minimum_size = Vector2(400, 120)
+layout_mode = 2
+text = "Load Game"
+script = ExtResource("7_d2mon")
+focus_group = ExtResource("8_80sqv")
+
+[node name="DeckConfig" type="Button" parent="VBoxContainer" unique_id=1608440778]
+custom_minimum_size = Vector2(400, 120)
+layout_mode = 2
+text = "Deck Config"
+script = ExtResource("7_d2mon")
+focus_group = ExtResource("8_80sqv")

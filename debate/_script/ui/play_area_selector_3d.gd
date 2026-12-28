@@ -18,7 +18,7 @@ var selectors : Array[TokenSelectorUi]
 func _ready():
 	focus_group.on_select.connect(on_select)
 
-func on_select(data, what: String, focus_type : String):
+func on_select(caller: Node, data, what: String, focus_type : String):
 	if what != "play":
 		return
 	

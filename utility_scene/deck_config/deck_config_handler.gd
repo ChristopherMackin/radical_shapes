@@ -21,5 +21,5 @@ func on_tab_changed(tab_index):
 		1: input_handler.active_focus_groups = [vertical_tab_menu_focus_group, deck_edit_focus_group]
 		2: input_handler.active_focus_groups = [vertical_tab_menu_focus_group, debate_test_focus_group]
 
-func on_select(property, what, focus_type):
-	vertical_tab_menu.select_tab(property)
+func on_select(caller: Node, property, what, focus_type):
+	vertical_tab_menu.select_tab(caller)

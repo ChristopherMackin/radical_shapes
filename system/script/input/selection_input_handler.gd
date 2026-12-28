@@ -17,7 +17,7 @@ var focused_node: Node:
 		
 		if focused_node:
 			signal_focus_entered(focused_node)
-			if Util.can_grab_focus(focused_node): focused_node.grab_focus()
+			if Util.can_grab_focus(focused_node): focused_node.grab_focus.call_deferred()
 			
 var focus_node_list: Array[Node] = []
 
@@ -43,9 +43,9 @@ func get_new_focus(previous_focus: Node = null) -> Node:
 		var new_groups = Util.array_difference(val, active_focus_groups)
 		var removed_groups = Util.array_difference(active_focus_groups, val)
 		active_focus_groups = val
+		for group in removed_groups: remove_group(group)
+		for group in new_groups: add_group(group)
 		refresh_focus_list()
-		for group in removed_groups: remove_group.call_deferred(group)
-		for group in new_groups: add_group.call_deferred(group)
 		
 		#This ensures if you are going back to the same group, it will grab focus if the node in question has been removed
 		if !focused_node || !focused_node in focus_node_list: 
@@ -55,12 +55,14 @@ func refresh_focus_list():
 	focus_node_list.assign(Util.get_unique_elements(
 		active_focus_groups.reduce(func(accum, item: FocusGroup): return accum + item._node_collection if item!=null else accum, [])
 	))
-	if !focused_node: focused_node = get_new_focus()
 
 func node_collection_changed(removed_nodes: Array, added_nodes: Array):
 	if focused_node in removed_nodes:
 		focused_node = get_new_focus(focused_node)
 	refresh_focus_list()
+	
+	if !focused_node || !focused_node in focus_node_list: 
+			focused_node = get_new_focus()
 
 func select_handler():
 	signal_focus_entered(focused_node)
@@ -138,10 +140,6 @@ func add_group(focus_group: FocusGroup):
 
 func remove_group(focus_group: FocusGroup):
 	Util.optional_disconnect(focus_group, "on_node_collection_changed", node_collection_changed)
-	
-	if !focus_node_list.has(focused_node):
-		focused_node = get_new_focus()
-	
 	on_group_removed.emit()
 
 func get_priority_node()-> Node:

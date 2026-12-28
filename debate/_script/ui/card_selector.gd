@@ -80,7 +80,7 @@ func open_selector(cards : Array[Card], visible_to_player : bool, mode: Const.Se
 			
 	visible = true
 
-func on_select(data, what: String, focus_type : String):
+func on_select(caller, data, what: String, focus_type : String):
 	if what == "play": selection_callable.call(data, what, focus_type)
 
 func select_view(data, what: String, focus_type : String):

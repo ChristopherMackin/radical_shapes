@@ -8,14 +8,14 @@
 [ext_resource type="Script" uid="uid://bojj5s0o4f2s3" path="res://system/script/input/world_input_manager.gd" id="5_woash"]
 [ext_resource type="Script" uid="uid://c50tt75fjnh80" path="res://utility_scene/deck_config/deck_config_handler.gd" id="6_g3aw3"]
 [ext_resource type="PackedScene" uid="uid://cfsthtjielxf0" path="res://_general/packed_scene/ui/vertical_tab.tscn" id="9_folvr"]
-[ext_resource type="Resource" uid="uid://du7v681udlei1" path="res://system/focus_group/deck_config/vertical_tab_menu_focus_group.tres" id="10_0nknd"]
+[ext_resource type="Resource" uid="uid://du7v681udlei1" path="res://system/focus_group/deck_config/fg_vertical_tab_menu.tres" id="10_0nknd"]
 [ext_resource type="Script" uid="uid://sl0hetkreudh" path="res://utility_scene/deck_config/card_edit_panel.gd" id="10_qsg85"]
-[ext_resource type="Resource" uid="uid://evvcgq6ixern" path="res://system/focus_group/deck_config/card_edit_focus_group.tres" id="11_pvjby"]
+[ext_resource type="Resource" uid="uid://evvcgq6ixern" path="res://system/focus_group/deck_config/fg_card_edit.tres" id="11_pvjby"]
 [ext_resource type="PackedScene" uid="uid://cqehj41kguww7" path="res://_general/packed_scene/ui/card_base_card.tscn" id="11_ujg6l"]
 [ext_resource type="Script" uid="uid://lgu3wbamsnnl" path="res://utility_scene/deck_config/deck_edit_panel.gd" id="13_off5w"]
 [ext_resource type="Script" uid="uid://h6lntbwfravn" path="res://utility_scene/deck_config/debate_test_panel.gd" id="14_vinoi"]
-[ext_resource type="Resource" uid="uid://bp5yq1aengul5" path="res://system/focus_group/deck_config/deck_edit_focus_group.tres" id="15_2ho7j"]
-[ext_resource type="Resource" uid="uid://173hqxtwxo4o" path="res://system/focus_group/deck_config/debate_test_focus_group.tres" id="17_0nknd"]
+[ext_resource type="Resource" uid="uid://bp5yq1aengul5" path="res://system/focus_group/deck_config/fg_deck_edit.tres" id="15_2ho7j"]
+[ext_resource type="Resource" uid="uid://173hqxtwxo4o" path="res://system/focus_group/deck_config/fg_debate_test.tres" id="17_0nknd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n6sj3"]
 shader = ExtResource("2_kt1kv")
