@@ -8,12 +8,21 @@
 [ext_resource type="Texture2D" uid="uid://cxtkbsww5cbd3" path="res://_asset/_general/texture/menu/t_menu_background.png" id="4_d2mon"]
 [ext_resource type="Script" uid="uid://ctdeuhimtruq3" path="res://utility_scene/simple_input_group_handler.gd" id="7_d2mon"]
 [ext_resource type="Resource" uid="uid://dc10ndd5683dq" path="res://system/focus_group/fg_title_screen.tres" id="8_80sqv"]
+[ext_resource type="Script" uid="uid://bimy1ugw1xmg0" path="res://scene_management/_script/scene_change/scene_change_node.gd" id="9_ngtgu"]
+[ext_resource type="Script" uid="uid://c12mfuwapm0ko" path="res://scene_management/_script/scene_change/scene_change_data.gd" id="10_s0cpi"]
+[ext_resource type="PackedScene" uid="uid://deqrvxx6rp2vl" path="res://scene_management/screen_transition/st_screen_wipe.tscn" id="11_3vq12"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_80sqv"]
 shader = ExtResource("3_7f2d7")
 shader_parameter/color = Color(1, 1, 1, 1)
 shader_parameter/direction = Vector2(2, 1)
 shader_parameter/speed_scale = 0.05
+
+[sub_resource type="Resource" id="Resource_lvtdw"]
+script = ExtResource("10_s0cpi")
+scene_name = "lvl_deck_config"
+transition = ExtResource("11_3vq12")
+metadata/_custom_type_script = "uid://c12mfuwapm0ko"
 
 [node name="LvlTitleScreen" type="Control" unique_id=629182029]
 layout_mode = 3
@@ -97,3 +106,12 @@ layout_mode = 2
 text = "Deck Config"
 script = ExtResource("7_d2mon")
 focus_group = ExtResource("8_80sqv")
+
+[node name="SceneChangeNodes" type="Node" parent="." unique_id=1069351850]
+
+[node name="ToLvlDeckConfig" type="Node" parent="SceneChangeNodes" unique_id=149942472]
+script = ExtResource("9_ngtgu")
+scene_change_data = SubResource("Resource_lvtdw")
+metadata/_custom_type_script = "uid://bimy1ugw1xmg0"
+
+[connection signal="on_selected" from="VBoxContainer/DeckConfig" to="SceneChangeNodes/ToLvlDeckConfig" method="transition_scene"]

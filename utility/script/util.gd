@@ -178,3 +178,23 @@ static func can_grab_focus(node: Node) -> bool:
 	if "disabled" in node and node.disabled:
 		return false
 	return true
+
+static func get_exported_properties(res: Resource) -> Dictionary:
+	var result := {}
+	var script: Script = res.get_script()
+	if not script:
+		return result
+
+	for prop in script.get_script_property_list():
+		# Checks that it is both a script variable and exposed to the inspector
+		if (prop.usage & PROPERTY_USAGE_SCRIPT_VARIABLE) and (prop.usage & PROPERTY_USAGE_EDITOR):
+			var prop_name: String = prop.name
+			result[prop_name] = res.get(prop_name)
+			
+	return result
+
+static func get_save_root() -> String:
+	if !OS.has_feature("editor_runtime"):
+		return "user://save"
+	else:
+		return "res://_save"

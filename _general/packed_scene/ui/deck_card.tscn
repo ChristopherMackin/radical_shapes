@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://c4ddamkcnquj2"]
+
+[ext_resource type="Theme" uid="uid://c8qmn8ulyc5k6" path="res://_general/style/default_theme.tres" id="1_afjh4"]
+[ext_resource type="Script" uid="uid://d37i078j0844p" path="res://_general/packed_scene/ui/deck_card.gd" id="2_wtswh"]
+[ext_resource type="Texture2D" uid="uid://bab35ofckr0yw" path="res://_asset/_general/texture/t_card_back.png" id="3_4s66o"]
+[ext_resource type="Script" uid="uid://dc8gq2l3o144t" path="res://system/script/focus_group/focus_group_signal_node.gd" id="3_iemwp"]
+[ext_resource type="Texture2D" uid="uid://bfpxej2kvhobt" path="res://_asset/debate/_general/texture/card/t_masking_tape_title.png" id="4_pa0pp"]
+[ext_resource type="FontFile" uid="uid://bhrgkhn1hsnfo" path="res://_asset/_general/font/PermanentMarker.ttf" id="5_s1d67"]
+
+[node name="DeckCard" type="Panel" unique_id=1375936186 node_paths=PackedStringArray("deck_color", "deck_title")]
+self_modulate = Color(0.9647059, 0.9647059, 0.9647059, 1)
+custom_minimum_size = Vector2(350, 450)
+focus_mode = 2
+theme = ExtResource("1_afjh4")
+theme_type_variation = &"Card"
+script = ExtResource("2_wtswh")
+deck_color = NodePath("Deck/Deck Color")
+deck_title = NodePath("Deck/Deck Color/MaskingTape/RichTextLabel")
+
+[node name="Deck" type="Panel" parent="." unique_id=865715710]
+self_modulate = Color(1, 0.87379694, 0.7074743, 1)
+custom_minimum_size = Vector2(250, 350)
+custom_maximum_size = Vector2(250, 350)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Deck Color" type="TextureRect" parent="Deck" unique_id=827081594]
+self_modulate = Color(0.31356615, 1, 0.44294316, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_4s66o")
+stretch_mode = 3
+
+[node name="MaskingTape" type="TextureRect" parent="Deck/Deck Color" unique_id=1509323960]
+self_modulate = Color(1, 1, 1, 0.9490196)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.0
+offset_top = -98.0
+offset_right = 12.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.7794287, 1.7794287)
+texture = ExtResource("4_pa0pp")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Deck/Deck Color/MaskingTape" unique_id=654652338]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.62813
+offset_top = -13.078682
+offset_right = 53.95761
+offset_bottom = 26.921318
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.10641394
+theme_override_fonts/normal_font = ExtResource("5_s1d67")
+text = "THIS IS A TEST OF THE TEXT"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=123542005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FocusGroupSignalNode" type="Node" parent="." unique_id=1644133741]
+script = ExtResource("3_iemwp")
+metadata/_custom_type_script = "uid://dc8gq2l3o144t"
+
+[connection signal="on_focus_entered" from="FocusGroupSignalNode" to="." method="set_theme_type_variation" binds= ["CardFocused"]]
+[connection signal="on_focus_exited" from="FocusGroupSignalNode" to="." method="set_theme_type_variation" binds= ["Card"]]

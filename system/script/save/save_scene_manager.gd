@@ -7,12 +7,7 @@ class_name SaveSceneManager
 	set(val):
 		save_data_list = Util.auto_populate_resource_array(save_data_list, val, SaveData, "New Save Data")
 var save_data_slot = "auto_save"
-var save_root: String:
-	get():
-		if !OS.has_feature("editor_runtime"):
-			return "user://save"
-		else:
-			return "res://_save"
+
 
 @export_category("Settings")
 @export_enum("Resource Setting", "Save", "Don't Save") var save_data_override: int = 0
@@ -45,6 +40,6 @@ func _notification(what: int) -> void:
 			save_data()
 
 func get_full_path(data: SaveData):
-	var path = "%s/%s/%s" %[save_root, save_data_slot, data.path]
+	var path = "%s/%s/%s" %[Util.get_save_root(), save_data_slot, data.path]
 	print(path)
 	return path

@@ -3,11 +3,17 @@ extends Resource
 
 class_name Deck
 
+@export var title: String
+@export var color: Color
 @export var composition_card_deck_config_array : Array[DeckConfig]:
 	set(val):
 		composition_card_deck_config_array = Util.auto_populate_resource_array(composition_card_deck_config_array, val, DeckConfig)
 
 var manager : DebateManager
+
+func _init(title: String = "New Deck", color: Color = Color.FIREBRICK) -> void:
+	self.title = title
+	self.color = color
 
 func create_draw_pile(manager : DebateManager) -> CardCollection:
 	self.manager = manager

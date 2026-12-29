@@ -16,6 +16,8 @@ var scene_list: Array[String]:
 
 func _enter_tree() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if !OS.has_feature("editor_runtime"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _ready() -> void:
 	var node = get_tree().current_scene

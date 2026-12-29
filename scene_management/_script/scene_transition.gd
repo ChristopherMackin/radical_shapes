@@ -8,6 +8,7 @@ signal transition_in_started
 signal _transition_in_finished
 
 func _ready():
+	z_index = 999
 	start_transition_out()
 
 func start_transition_out():
