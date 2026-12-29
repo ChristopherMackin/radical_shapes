@@ -91,6 +91,20 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 corner_detail = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eex7"]
+bg_color = Color(1, 0.875, 0.7, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xhm7"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lvtdw"]
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 10
@@ -103,12 +117,11 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eex7"]
-bg_color = Color(1, 0.875, 0.7, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_lvtdw"]
+color = Color(1, 1, 1, 1)
+grow_begin = -20.0
+grow_end = -20.0
+thickness = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vivr"]
 bg_color = Color(1, 1, 1, 1)
@@ -205,12 +218,19 @@ Button/styles/hover = SubResource("StyleBoxFlat_658mm")
 Button/styles/hover_pressed = SubResource("StyleBoxFlat_siykb")
 Button/styles/normal = SubResource("StyleBoxFlat_7qvkl")
 Button/styles/pressed = SubResource("StyleBoxFlat_1ub6t")
-Card/base_type = &"Panel"
-Card/styles/panel = SubResource("StyleBoxFlat_lvtdw")
 CardFocused/base_type = &"Panel"
 CardFocused/styles/panel = SubResource("StyleBoxFlat_8eex7")
+ContentCard/styles/focus = SubResource("StyleBoxFlat_3xhm7")
+ContentCard/styles/panel = SubResource("StyleBoxFlat_lvtdw")
 FlowContainer/constants/h_separation = 10
 FlowContainer/constants/v_separation = 10
+HSeparator/styles/separator = SubResource("StyleBoxLine_lvtdw")
+HeaderMedium/base_type = &"RichTextLabel"
+HeaderMedium/colors/default_color = Color(1, 1, 1, 1)
+HeaderMedium/constants/line_separation = 0
+HeaderMedium/constants/outline_size = 0
+HeaderMedium/constants/paragraph_separation = 0
+HeaderMedium/font_sizes/normal_font_size = 48
 MarginContainer/constants/margin_bottom = 20
 MarginContainer/constants/margin_left = 20
 MarginContainer/constants/margin_right = 20

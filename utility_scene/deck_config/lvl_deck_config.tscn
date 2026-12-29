@@ -11,8 +11,8 @@
 [ext_resource type="Resource" uid="uid://du7v681udlei1" path="res://system/focus_group/deck_config/fg_vertical_tab_menu.tres" id="10_0nknd"]
 [ext_resource type="Script" uid="uid://sl0hetkreudh" path="res://utility_scene/deck_config/card_edit_panel.gd" id="10_qsg85"]
 [ext_resource type="Resource" uid="uid://evvcgq6ixern" path="res://system/focus_group/deck_config/fg_card_edit.tres" id="11_pvjby"]
-[ext_resource type="PackedScene" uid="uid://cqehj41kguww7" path="res://_general/packed_scene/ui/card_base_card.tscn" id="11_ujg6l"]
 [ext_resource type="Script" uid="uid://lgu3wbamsnnl" path="res://utility_scene/deck_config/deck_edit_panel.gd" id="13_off5w"]
+[ext_resource type="PackedScene" uid="uid://bnpvlctqkp7qb" path="res://_general/packed_scene/ui/card_base_ui.tscn" id="14_2ho7j"]
 [ext_resource type="Script" uid="uid://h6lntbwfravn" path="res://utility_scene/deck_config/debate_test_panel.gd" id="14_vinoi"]
 [ext_resource type="Resource" uid="uid://bp5yq1aengul5" path="res://system/focus_group/deck_config/fg_deck_edit.tres" id="15_2ho7j"]
 [ext_resource type="PackedScene" uid="uid://c4ddamkcnquj2" path="res://_general/packed_scene/ui/deck_card.tscn" id="16_2ho7j"]
@@ -119,14 +119,14 @@ size_flags_horizontal = 3
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer" unique_id=1586191793]
 layout_mode = 2
 
-[node name="CardEditPanel" type="Panel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1182235969 node_paths=PackedStringArray("vertical_tab_menu", "card_parent")]
+[node name="CardEditPanel" type="Panel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1182235969 node_paths=PackedStringArray("vertical_tab_menu", "content_card_parent")]
 self_modulate = Color(0.11372549, 0.0627451, 0.039215688, 0.8352941)
 layout_mode = 2
 script = ExtResource("10_qsg85")
 focus_group = ExtResource("11_pvjby")
 vertical_tab_menu = NodePath("../../../VerticalTabMenu")
-card_base_card = ExtResource("11_ujg6l")
-card_parent = NodePath("MarginContainer/ScrollContainer/CardConfigList")
+content_card_parent = NodePath("MarginContainer/ScrollContainer/CardConfigList")
+card_base_ui = ExtResource("14_2ho7j")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CardEditPanel" unique_id=191430151]
 layout_mode = 1
@@ -150,12 +150,13 @@ last_wrap_alignment = 1
 self_modulate = Color(0.11372549, 0.0627451, 0.039215688, 0.8352941)
 layout_mode = 2
 script = ExtResource("13_off5w")
-new_deck_button = NodePath("MarginContainer/ScrollContainer/DeckList/NewDeck")
+new_deck_button = NodePath("DeckList/ScrollContainer/DeckList/NewDeck")
 focus_group = ExtResource("15_2ho7j")
 deck_card = ExtResource("16_2ho7j")
-card_parent = NodePath("MarginContainer/ScrollContainer/DeckList")
+card_parent = NodePath("DeckList/ScrollContainer/DeckList")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel" unique_id=419290299]
+[node name="DeckList" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel" unique_id=419290299]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -163,17 +164,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer" unique_id=1909964771]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList" unique_id=1909964771]
 layout_mode = 2
 follow_focus = true
 
-[node name="DeckList" type="HFlowContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer" unique_id=1769713135]
+[node name="DeckList" type="HFlowContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer" unique_id=1769713135]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 10
 last_wrap_alignment = 1
 
-[node name="NewDeck" type="Panel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer/DeckList" unique_id=1933870167]
+[node name="NewDeck" type="Panel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer/DeckList" unique_id=1933870167]
 self_modulate = Color(0.9647059, 0.9647059, 0.9647059, 1)
 custom_minimum_size = Vector2(350, 450)
 layout_mode = 2
@@ -181,7 +182,7 @@ focus_mode = 2
 theme = ExtResource("1_1itdy")
 theme_type_variation = &"Card"
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer/DeckList/NewDeck" unique_id=1741218422]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer/DeckList/NewDeck" unique_id=1741218422]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -189,7 +190,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer/DeckList/NewDeck/MarginContainer" unique_id=12319759]
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer/DeckList/NewDeck/MarginContainer" unique_id=12319759]
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
 size_flags_horizontal = 20
@@ -200,9 +201,58 @@ vertical_alignment = 1
 resize_font_to_fit = true
 maximum_font_size = 2000
 
-[node name="FocusGroupSignalNode" type="Node" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer/DeckList/NewDeck" unique_id=1835399219]
+[node name="FocusGroupSignalNode" type="Node" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer/DeckList/NewDeck" unique_id=1835399219]
 script = ExtResource("16_pvjby")
 metadata/_custom_type_script = "uid://dc8gq2l3o144t"
+
+[node name="CardEdit" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel" unique_id=341863245]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/CardEdit" unique_id=29968492]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/CardEdit/ScrollContainer" unique_id=462847970]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/CardEdit/ScrollContainer/VBoxContainer" unique_id=333549814]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Card Composition"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HFlowContainer2" type="HFlowContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/CardEdit/ScrollContainer/VBoxContainer" unique_id=1744102871]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/CardEdit/ScrollContainer/VBoxContainer" unique_id=1535127985]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/CardEdit/ScrollContainer/VBoxContainer" unique_id=1352391354]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Add Cards"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HFlowContainer" type="HFlowContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/CardEdit/ScrollContainer/VBoxContainer" unique_id=468788588]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
 
 [node name="DebateTestPanel" type="Panel" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1905534476]
 visible = false
@@ -211,5 +261,5 @@ script = ExtResource("14_vinoi")
 focus_group = ExtResource("17_0nknd")
 
 [connection signal="tab_changed" from="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/VerticalTabMenu" to="MarginContainer/DeckConfigMenu" method="on_tab_changed"]
-[connection signal="on_focus_entered" from="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer/DeckList/NewDeck/FocusGroupSignalNode" to="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer/DeckList/NewDeck" method="set_theme_type_variation" binds= ["CardFocused"]]
-[connection signal="on_focus_exited" from="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer/DeckList/NewDeck/FocusGroupSignalNode" to="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/MarginContainer/ScrollContainer/DeckList/NewDeck" method="set_theme_type_variation" binds= ["Card"]]
+[connection signal="on_focus_entered" from="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer/DeckList/NewDeck/FocusGroupSignalNode" to="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer/DeckList/NewDeck" method="set_theme_type_variation" binds= ["CardFocused"]]
+[connection signal="on_focus_exited" from="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer/DeckList/NewDeck/FocusGroupSignalNode" to="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/DeckEditPanel/DeckList/ScrollContainer/DeckList/NewDeck" method="set_theme_type_variation" binds= ["Card"]]

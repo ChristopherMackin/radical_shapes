@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://bnpvlctqkp7qb"]
+
+[ext_resource type="Script" uid="uid://dg6nt0kl2xn2f" path="res://debate/_script/ui/card_base_ui.gd" id="1_1vwyw"]
+[ext_resource type="Texture2D" uid="uid://csbskhs23q4y8" path="res://_asset/debate/_general/texture/card/card_bg.png" id="2_0hsnw"]
+[ext_resource type="Texture2D" uid="uid://csxngautx6q28" path="res://_asset/debate/_general/texture/card/artwork_mask.png" id="3_6mll6"]
+[ext_resource type="Texture2D" uid="uid://el0q8stiob7d" path="res://_asset/debate/icon.svg" id="4_mqvf8"]
+[ext_resource type="FontFile" uid="uid://dm7kd3g4er8v2" path="res://_asset/_general/font/FriendlySans-Regular.ttf" id="5_rlrlf"]
+[ext_resource type="Texture2D" uid="uid://c3y4fyen3ymom" path="res://_asset/debate/_general/texture/suit/t_doubt_icon.png" id="6_keo45"]
+[ext_resource type="Texture2D" uid="uid://xg46i60cricl" path="res://_asset/debate/_general/texture/card/card_cost_outline.png" id="7_gun6p"]
+[ext_resource type="Texture2D" uid="uid://0lvyb1xunqvq" path="res://_asset/debate/_general/texture/card/card_cost_icon.png" id="8_xyhoj"]
+[ext_resource type="Script" uid="uid://b1k76fw3jnei6" path="res://debate/_script/ui/rich_text_label_update_emitter.gd" id="9_jnr24"]
+[ext_resource type="Script" uid="uid://cw4ryesf5bd2b" path="res://_general/script/ui/scale_control.gd" id="10_14nn1"]
+[ext_resource type="Texture2D" uid="uid://c00yhthrr78gr" path="res://_asset/debate/_general/texture/card/card_body.png" id="11_chcn1"]
+[ext_resource type="Texture2D" uid="uid://cixi8kuq13b1c" path="res://_asset/debate/_general/texture/card/token_outline.png" id="12_tjxav"]
+[ext_resource type="Texture2D" uid="uid://derifyd6jpph2" path="res://_asset/debate/_general/texture/token/t_faith_token_col.png" id="13_3jwcx"]
+[ext_resource type="Texture2D" uid="uid://cfrvuogoaw2cu" path="res://_asset/debate/_general/texture/card/token_counter.png" id="14_othkc"]
+
+[sub_resource type="Curve" id="Curve_ddt4m"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0, Vector2(0.52597404, 2), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="CardBaseUI" type="Control" unique_id=1779078848 node_paths=PackedStringArray("card_bg", "title", "artwork", "token_artwork", "token_counter", "description", "cost", "icon")]
+custom_minimum_size = Vector2(250, 350)
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+script = ExtResource("1_1vwyw")
+card_bg = NodePath("CardBG")
+title = NodePath("CardBG/TitleText")
+artwork = NodePath("ArtworkMask/Artwork")
+token_artwork = NodePath("CardBG/TokenOutline/TokenArtwork")
+token_counter = NodePath("CardBG/TokenOutline/TokenCounter/TokenCounterText")
+description = NodePath("CardBG/Body/MarginContainer/BodyText")
+cost = NodePath("CardBG/CostOutline/Cost/CostText")
+icon = NodePath("CardBG/Icon")
+
+[node name="Shadow" type="TextureRect" parent="." unique_id=200476107]
+modulate = Color(0, 0, 0, 0.0745098)
+layout_mode = 1
+offset_left = -7.0
+offset_top = 47.0
+offset_right = 243.0
+offset_bottom = 357.0
+texture = ExtResource("2_0hsnw")
+
+[node name="ArtworkMask" type="TextureRect" parent="." unique_id=394569489]
+clip_children = 1
+layout_mode = 0
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 234.0
+offset_bottom = 71.0
+texture = ExtResource("3_6mll6")
+
+[node name="Artwork" type="TextureRect" parent="ArtworkMask" unique_id=2741890]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_mqvf8")
+expand_mode = 5
+stretch_mode = 6
+
+[node name="CardBG" type="TextureRect" parent="." unique_id=153203095]
+self_modulate = Color(1, 0.69411767, 0.26666668, 1)
+layout_mode = 1
+offset_top = 40.0
+offset_right = 250.0
+offset_bottom = 350.0
+texture = ExtResource("2_0hsnw")
+
+[node name="TitleText" type="RichTextLabel" parent="CardBG" unique_id=998745551]
+clip_contents = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = 19.0
+offset_right = 177.0
+offset_bottom = 66.0
+theme_override_colors/default_color = Color(0.9647059, 0.9647059, 0.9647059, 1)
+theme_override_colors/font_outline_color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/normal_font = ExtResource("5_rlrlf")
+theme_override_font_sizes/normal_font_size = 28
+text = "Basic Others"
+scroll_active = false
+
+[node name="Icon" type="TextureRect" parent="CardBG" unique_id=1791037256]
+layout_mode = 0
+offset_left = 204.0
+offset_top = 22.0
+offset_right = 236.0
+offset_bottom = 54.0
+texture = ExtResource("6_keo45")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="CostOutline" type="TextureRect" parent="CardBG" unique_id=2094057223]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 59.0
+offset_right = 97.0
+offset_bottom = 121.0
+texture = ExtResource("7_gun6p")
+
+[node name="Cost" type="TextureRect" parent="CardBG/CostOutline" unique_id=1367829875]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -25.0
+offset_right = 37.5
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_xyhoj")
+stretch_mode = 5
+
+[node name="CostText" type="RichTextLabel" parent="CardBG/CostOutline/Cost" unique_id=682549280]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.9647059, 0.9647059, 0.9647059, 1)
+theme_override_colors/font_outline_color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("5_rlrlf")
+theme_override_font_sizes/normal_font_size = 30
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9_jnr24")
+
+[node name="ScaleControl" type="Node" parent="CardBG/CostOutline/Cost/CostText" unique_id=913929800 node_paths=PackedStringArray("target")]
+script = ExtResource("10_14nn1")
+target = NodePath("..")
+curve = SubResource("Curve_ddt4m")
+seconds = 0.4999999999999985
+metadata/_custom_type_script = "uid://cw4ryesf5bd2b"
+
+[node name="Body" type="TextureRect" parent="CardBG" unique_id=507468926]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 90.0
+offset_right = 240.0
+offset_bottom = 300.0
+texture = ExtResource("11_chcn1")
+
+[node name="MarginContainer" type="MarginContainer" parent="CardBG/Body" unique_id=872946504]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="BodyText" type="RichTextLabel" parent="CardBG/Body/MarginContainer" unique_id=118186872]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+theme_override_fonts/normal_font = ExtResource("5_rlrlf")
+theme_override_font_sizes/normal_font_size = 24
+text = "This is a test of the card text"
+
+[node name="TokenOutline" type="TextureRect" parent="CardBG" unique_id=134561361]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 60.0
+offset_right = 240.0
+offset_bottom = 122.0
+texture = ExtResource("12_tjxav")
+
+[node name="TokenArtwork" type="TextureRect" parent="CardBG/TokenOutline" unique_id=757682496]
+layout_mode = 1
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 56.0
+offset_bottom = 56.0
+texture = ExtResource("13_3jwcx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TokenCounter" type="TextureRect" parent="CardBG/TokenOutline" unique_id=657747436]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 4.0
+offset_right = 86.0
+offset_bottom = 62.0
+texture = ExtResource("14_othkc")
+stretch_mode = 5
+
+[node name="TokenCounterText" type="RichTextLabel" parent="CardBG/TokenOutline/TokenCounter" unique_id=552883030]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13800001
+anchor_top = 0.034
+anchor_right = 1.0
+anchor_bottom = 0.897
+offset_left = -0.0040006638
+offset_top = 0.027999878
+offset_bottom = -0.026000977
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/default_color = Color(0.9647059, 0.9647059, 0.9647059, 1)
+theme_override_colors/font_outline_color = Color(0.2784314, 0.2784314, 0.2784314, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("5_rlrlf")
+theme_override_font_sizes/normal_font_size = 30
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9_jnr24")
+
+[connection signal="on_label_updated" from="CardBG/CostOutline/Cost/CostText" to="CardBG/CostOutline/Cost/CostText/ScaleControl" method="animate_scale" unbinds=1]

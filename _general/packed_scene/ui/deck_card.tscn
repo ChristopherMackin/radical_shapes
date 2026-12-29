@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4ddamkcnquj2"]
 
 [ext_resource type="Theme" uid="uid://c8qmn8ulyc5k6" path="res://_general/style/default_theme.tres" id="1_afjh4"]
-[ext_resource type="Script" uid="uid://d37i078j0844p" path="res://_general/packed_scene/ui/deck_card.gd" id="2_wtswh"]
+[ext_resource type="Script" uid="uid://d37i078j0844p" path="res://_general/packed_scene/ui/deck_content_card.gd" id="2_wtswh"]
 [ext_resource type="Texture2D" uid="uid://bab35ofckr0yw" path="res://_asset/_general/texture/t_card_back.png" id="3_4s66o"]
 [ext_resource type="Script" uid="uid://dc8gq2l3o144t" path="res://system/script/focus_group/focus_group_signal_node.gd" id="3_iemwp"]
 [ext_resource type="Texture2D" uid="uid://bfpxej2kvhobt" path="res://_asset/debate/_general/texture/card/t_masking_tape_title.png" id="4_pa0pp"]
