@@ -11,7 +11,7 @@ var deck_cards: Array[DeckCard]
 @export var card_parent: Control
 
 var saved_deck_path: String:
-	get(): return "%s/deck_config/decks" %Util.get_save_root()
+	get(): return "%s/deck_config/deck" %Util.get_save_root()
 
 func _ready() -> void:
 	if not DirAccess.dir_exists_absolute(saved_deck_path):
@@ -35,12 +35,12 @@ func _on_select(caller: Node, data : Variant, what: String, type : String):
 	if caller == new_deck_button:
 		_create_new_deck()
 	if caller in deck_cards:
-		print("EDIT CARDS")
+		_open_deck_editor(caller)
 
 func _create_new_deck():
 	var count = DirAccess.get_files_at(saved_deck_path).size() + 1
 	var deck_name = "deck_%03d" %count
-	var deck = Deck.new(deck_name.capitalize(), Color.from_hsv(randf(), 0.8, 1.0))
+	var deck = Deck.new(deck_name.capitalize(), Color.from_hsv(randf(), randf_range(0.35, 0.6), randf_range(0.75, 0.9)))
 	
 	ResourceSaver.save(deck, "%s/deck_%03d.tres" %[saved_deck_path, count])
 	_instantiate_deck_card(deck)
@@ -51,3 +51,6 @@ func _instantiate_deck_card(deck: Deck):
 	card_parent.add_child(instance)
 	deck_cards.insert(0, instance)
 	focus_group.append_items_to_node_collection([instance])
+
+func _open_deck_editor(deck):
+	pass

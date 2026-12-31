@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://wjq1q7rryv20"]
+
+[ext_resource type="Theme" uid="uid://c8qmn8ulyc5k6" path="res://_general/style/default_theme.tres" id="1_hy65v"]
+[ext_resource type="Script" uid="uid://chv4vthq6c0dw" path="res://_general/packed_scene/ui/content_card.gd" id="2_atbh8"]
+
+[node name="NewItem" type="Panel" unique_id=1524118393]
+self_modulate = Color(0.9647059, 0.9647059, 0.9647059, 1)
+custom_minimum_size = Vector2(350, 450)
+focus_mode = 2
+theme = ExtResource("1_hy65v")
+theme_type_variation = &"Card"
+script = ExtResource("2_atbh8")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1649919190]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=225901298]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 20
+size_flags_vertical = 20
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 2000

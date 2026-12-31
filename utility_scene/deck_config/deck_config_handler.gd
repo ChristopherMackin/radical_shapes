@@ -11,7 +11,8 @@ extends Panel
 @export var input_handler: SelectionInputHandler
 
 func _ready() -> void:
-	vertical_tab_menu_focus_group.replace_node_collection(vertical_tab_menu.tabs)
+	vertical_tab_menu_focus_group.append_items_to_node_collection(vertical_tab_menu.tabs)
+	vertical_tab_menu_focus_group.priority_node = vertical_tab_menu.tabs[0]
 	input_handler.active_focus_groups = [vertical_tab_menu_focus_group, card_edit_focus_group]
 	vertical_tab_menu_focus_group.on_select.connect(on_select)
 

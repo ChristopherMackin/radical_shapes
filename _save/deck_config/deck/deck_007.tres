@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Deck" format=3]
+
+[ext_resource type="Script" path="res://system/script/card/card_deck_config.gd" id="1_p1xho"]
+[ext_resource type="Script" path="res://system/script/deck/deck.gd" id="2_8lhol"]
+
+[resource]
+script = ExtResource("2_8lhol")
+title = "Deck 007"
+color = Color(0.614828, 0.5391319, 0.8775672, 1)

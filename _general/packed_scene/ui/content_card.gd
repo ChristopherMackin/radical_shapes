@@ -9,6 +9,6 @@ func _ready() -> void:
 	focus_exited.connect(queue_redraw)
 
 func _draw() -> void:
-	if has_focus() and has_theme_stylebox("focus"):
-		var focus_sb: StyleBox = get_theme_stylebox("focus")
+	if has_focus() and has_theme_stylebox("focus", "ContentCard"):
+		var focus_sb: StyleBox = get_theme_stylebox("focus", "ContentCard")
 		draw_style_box(focus_sb, Rect2(Vector2.ZERO, size))

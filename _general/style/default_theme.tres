@@ -98,8 +98,13 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xhm7"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ho7j"]
 bg_color = Color(1, 1, 1, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(1, 0.15204823, 0, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -220,7 +225,7 @@ Button/styles/normal = SubResource("StyleBoxFlat_7qvkl")
 Button/styles/pressed = SubResource("StyleBoxFlat_1ub6t")
 CardFocused/base_type = &"Panel"
 CardFocused/styles/panel = SubResource("StyleBoxFlat_8eex7")
-ContentCard/styles/focus = SubResource("StyleBoxFlat_3xhm7")
+ContentCard/styles/focus = SubResource("StyleBoxFlat_2ho7j")
 ContentCard/styles/panel = SubResource("StyleBoxFlat_lvtdw")
 FlowContainer/constants/h_separation = 10
 FlowContainer/constants/v_separation = 10

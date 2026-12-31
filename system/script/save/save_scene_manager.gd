@@ -41,5 +41,4 @@ func _notification(what: int) -> void:
 
 func get_full_path(data: SaveData):
 	var path = "%s/%s/%s" %[Util.get_save_root(), save_data_slot, data.path]
-	print(path)
 	return path
