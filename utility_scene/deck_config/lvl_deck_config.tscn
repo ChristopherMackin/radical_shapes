@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://bvbuhtfqlfj7" path="res://debate/_script/ui/card_base_content_card.tscn" id="20_fboxo"]
 [ext_resource type="Script" uid="uid://7yk2jsmmr41" path="res://utility_scene/deck_config/card_base_editor.gd" id="23_fboxo"]
 [ext_resource type="Script" uid="uid://cru7bvbec8i78" path="res://utility_scene/deck_config/option_input_control.gd" id="25_fvvfr"]
+[ext_resource type="Script" uid="uid://cw3lsq5h3gppt" path="res://utility_scene/deck_config/resourse_updater.gd" id="26_71ebe"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n6sj3"]
 shader = ExtResource("2_kt1kv")
@@ -231,7 +232,7 @@ size_flags_horizontal = 19
 theme_override_constants/h_separation = 10
 last_wrap_alignment = 1
 
-[node name="CardBaseEditor" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CardEditPanel" unique_id=1698093960 node_paths=PackedStringArray("card_base_title_label", "suit_selector", "base_cost", "token_data_selector")]
+[node name="CardBaseEditor" type="MarginContainer" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CardEditPanel" unique_id=1698093960 node_paths=PackedStringArray("card_base_title_label", "suit_selector", "token_data_selector")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -243,7 +244,6 @@ script = ExtResource("23_fboxo")
 card_base_title_label = NodePath("VBoxContainer/CardBaseTitleLabel")
 card_edit_focus_group = ExtResource("11_pvjby")
 suit_selector = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Suit")
-base_cost = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/BaseCost")
 token_data_selector = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/TokenData")
 
 [node name="BackButton" type="Button" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CardEditPanel/CardBaseEditor" unique_id=106171319]
@@ -290,13 +290,12 @@ size_flags_vertical = 19
 custom_minimum_size = Vector2(400, 80)
 layout_mode = 2
 size_flags_vertical = 8
+toggle_mode = false
 script = ExtResource("25_fvvfr")
 focus_group = ExtResource("11_pvjby")
 
-[node name="BaseCost" type="SpinBox" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CardEditPanel/CardBaseEditor/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1926058942]
-custom_minimum_size = Vector2(400, 80)
-layout_mode = 2
-select_all_on_focus = true
+[node name="ResourceUpdater" type="Node" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CardEditPanel/CardBaseEditor/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Suit" unique_id=85577759]
+script = ExtResource("26_71ebe")
 
 [node name="TokenData" type="OptionButton" parent="MarginContainer/DeckConfigMenu/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/CardEditPanel/CardBaseEditor/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=564092418]
 custom_minimum_size = Vector2(400, 80)

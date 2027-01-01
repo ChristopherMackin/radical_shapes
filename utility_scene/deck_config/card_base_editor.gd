@@ -20,18 +20,7 @@ var suits: Array[Suit]
 var token_data_array: Array[TokenData]
 
 func _ready():
-	_set_up_suit_selector()
-	_set_up_token_data_selector()
-
-func _set_up_suit_selector():
-	suits.assign(Util.get_all_resources_of_type("res://system/suit/", Suit))
-	for suit: Suit in suits:
-		suit_selector.add_item(suit.name)
-
-func _set_up_token_data_selector():
-	token_data_array.assign(Util.get_all_resources_of_type("res://system/token/", TokenData))
-	for token: TokenData in token_data_array:
-		token_data_selector.add_item(token.title)
+	pass
 
 func open_editor(card_base: CardBase, editor_action: EditorAction = EditorAction.VIEW):
 	self.card_base = card_base
