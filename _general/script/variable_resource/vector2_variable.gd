@@ -1,9 +1,8 @@
-extends Resource
-
 class_name Vector2Variable
+extends VariableResource
 
-@export var value : Vector2 :
-	get:
-		return value
+@export var value : Vector2:
+	get():
+		return _value
 	set(val):
-		value = val
+		_value = val

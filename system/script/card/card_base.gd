@@ -5,7 +5,9 @@ class_name CardBase
 @export var suit : Suit
 
 @export var title : String
-@export var base_cost : int
+@export var base_cost : int:
+	set(val):
+		base_cost = val if val > 0 else 0
 @export_multiline var description : String
 
 @export var token_data: TokenData

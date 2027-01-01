@@ -1,5 +1,8 @@
-extends Resource
-
 class_name ArrayVariable
+extends VariableResource
 
-var value : Array = []
+@export var value : Array:
+	get():
+		return _value
+	set(val):
+		_value = val

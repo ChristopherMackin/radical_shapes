@@ -1,3 +1,4 @@
+class_name OptionInputControl
 extends CaptureInputControll
 
 var starting_option: int
