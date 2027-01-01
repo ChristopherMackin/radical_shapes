@@ -1,6 +1,6 @@
 extends NodeBasedDebateSubscriber
 
-class_name SelectionManager
+class_name DebateSelectionManager
 
 @export_group("Input")
 @export var input_handler: SelectionInputHandler

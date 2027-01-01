@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dtm7fd5c6dwlf"]
 
-[ext_resource type="Script" uid="uid://bojj5s0o4f2s3" path="res://system/script/input/world_input_manager.gd" id="1_1ph34"]
+[ext_resource type="Script" uid="uid://bojj5s0o4f2s3" path="res://system/script/input/input_manager.gd" id="1_1ph34"]
 [ext_resource type="Theme" uid="uid://c8qmn8ulyc5k6" path="res://_general/style/default_theme.tres" id="1_qp8ki"]
 [ext_resource type="Script" uid="uid://c7ca83j102qk3" path="res://utility_scene/title_screen.gd" id="2_7f2d7"]
 [ext_resource type="Shader" uid="uid://bg84ssrb5je88" path="res://_general/style/sh_panning_background.gdshader" id="3_7f2d7"]

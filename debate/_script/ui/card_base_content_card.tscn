@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bvbuhtfqlfj7"]
+
+[ext_resource type="Theme" uid="uid://c8qmn8ulyc5k6" path="res://_general/style/default_theme.tres" id="1_m3t2k"]
+[ext_resource type="Script" uid="uid://c82xpcsbuysly" path="res://debate/_script/ui/card_base_content_card.gd" id="1_nt8di"]
+[ext_resource type="PackedScene" uid="uid://bnpvlctqkp7qb" path="res://_general/packed_scene/ui/card_base_ui.tscn" id="2_3bbew"]
+
+[node name="CardBaseContentCard" type="Panel" unique_id=52095083 node_paths=PackedStringArray("card_base_ui")]
+custom_minimum_size = Vector2(350, 450)
+theme = ExtResource("1_m3t2k")
+script = ExtResource("1_nt8di")
+card_base_ui = NodePath("MarginContainer/CardBaseUI")
+metadata/_custom_type_script = "uid://chv4vthq6c0dw"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2068183114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CardBaseUI" parent="MarginContainer" unique_id=1779078848 instance=ExtResource("2_3bbew")]
+layout_mode = 2

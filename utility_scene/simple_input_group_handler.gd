@@ -19,3 +19,7 @@ func _ready() -> void:
 func _on_select(caller: Node, data : Variant, what: String, type : String):
 	if caller == self:
 		on_selected.emit()
+
+func _on_exit():
+	for handler in focus_group.input_handlers:
+		handler.captured = false

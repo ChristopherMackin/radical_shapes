@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://db6exlegr7inp" path="res://_debug/script/debug_event_manager.gd" id="1_eto5s"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_qlsal"]
-[ext_resource type="Script" uid="uid://bojj5s0o4f2s3" path="res://system/script/input/world_input_manager.gd" id="2_8d011"]
+[ext_resource type="Script" uid="uid://bojj5s0o4f2s3" path="res://system/script/input/input_manager.gd" id="2_8d011"]
 [ext_resource type="Script" uid="uid://xhjdfq3aubk1" path="res://scene_management/_script/scene_load_manager.gd" id="2_be1jf"]
 [ext_resource type="Script" uid="uid://crmfqkx4p7ujf" path="res://system/script/event/event_subscriber/scene_event_manager.gd" id="2_t3rax"]
 [ext_resource type="Resource" uid="uid://bu7tksp5p5nqv" path="res://system/event_manager.tres" id="4_f2xca"]

@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="SelectionInputHandler" format=3 uid="uid://bw802v0n7i5er"]
+[gd_resource type="Resource" script_class="InputHandler" format=3 uid="uid://bw802v0n7i5er"]
 
-[ext_resource type="Script" uid="uid://ds2g4jk5n5nx" path="res://system/script/focus_group/focus_group.gd" id="1_n67gb"]
-[ext_resource type="Script" uid="uid://bfut3gebhulk1" path="res://system/script/input/selection_input_handler.gd" id="2_85wss"]
+[ext_resource type="Script" uid="uid://doyw5tgh2421n" path="res://system/script/input/input_handler.gd" id="1_rkbeh"]
 
 [resource]
-script = ExtResource("2_85wss")
-metadata/_custom_type_script = "uid://bfut3gebhulk1"
+script = ExtResource("1_rkbeh")
+metadata/_custom_type_script = "uid://doyw5tgh2421n"
